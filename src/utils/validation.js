@@ -1,7 +1,7 @@
 const EMAIL_FORMAT_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Checks whether a trimmed email string matches a practical client-side format (FR-07).
+ * Checks whether a trimmed email string matches a practical client-side format.
  */
 export function isValidEmailFormat(email) {
   const trimmed = (email ?? '').trim();
@@ -9,19 +9,18 @@ export function isValidEmailFormat(email) {
 }
 
 /**
- * Validates a single inquiry field by name (FR-06, FR-07).
- * Returns an error string, or empty string if valid.
+ * Validates a single inquiry detail field by name.
  */
 export function validateInquiryField(fieldName, value) {
   const trimmed = (value ?? '').trim();
 
-  if (fieldName === 'name') {
-    return trimmed.length === 0 ? 'Name is required.' : '';
+  if (fieldName === 'fullName') {
+    return trimmed.length === 0 ? 'Full name is required.' : '';
   }
 
   if (fieldName === 'email') {
     if (trimmed.length === 0) {
-      return 'Email is required.';
+      return 'Email address is required.';
     }
     if (!isValidEmailFormat(trimmed)) {
       return 'Please enter a valid email address.';
@@ -37,18 +36,32 @@ export function validateInquiryField(fieldName, value) {
 }
 
 /**
- * Validates all inquiry fields after trimming whitespace (FR-06, FR-07).
- * Returns an object keyed by field name with concise error messages.
+ * Validates Step 2 details of the multi-step inquiry form.
  */
-export function validateInquiryForm(values) {
+export function validateInquiryDetails(values) {
   const errors = {};
-
-  for (const fieldName of ['name', 'email', 'message']) {
+  for (const fieldName of ['fullName', 'email', 'message']) {
     const error = validateInquiryField(fieldName, values[fieldName]);
     if (error) {
       errors[fieldName] = error;
     }
   }
+  return errors;
+}
 
+/**
+ * Validates meeting request form fields.
+ */
+export function validateMeetingFields(values) {
+  const errors = {};
+  if (!values.purpose || values.purpose.trim().length === 0) {
+    errors.purpose = 'Please select a meeting purpose.';
+  }
+  if (!values.preferredDate || values.preferredDate.trim().length === 0) {
+    errors.preferredDate = 'Preferred date is required.';
+  }
+  if (!values.preferredTime || values.preferredTime.trim().length === 0) {
+    errors.preferredTime = 'Preferred time is required.';
+  }
   return errors;
 }

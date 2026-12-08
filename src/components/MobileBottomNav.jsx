@@ -2,14 +2,14 @@ import { NavLink } from 'react-router-dom';
 import { PRIMARY_NAV_ITEMS } from '../config/navigation.js';
 
 /**
- * Persistent bottom tab bar matching the Page 19 mobile app mockup:
- * dark navy pill around the active tab icon with label underneath.
+ * Sticky bottom tab bar inside the app frame with four destinations:
+ * Home, Discover, Activity, Profile.
  */
 export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary bottom navigation"
-      className="sticky bottom-0 z-30 bg-white border-t border-slate-200/90 px-2 py-2 shrink-0"
+      className="sticky bottom-0 z-30 bg-white border-t border-slate-200/90 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shrink-0 shadow-[0_-4px_16px_rgba(11,31,58,0.06)]"
     >
       <div className="grid grid-cols-4 gap-1">
         {PRIMARY_NAV_ITEMS.map(({ to, label, end, icon: Icon }) => (
@@ -18,7 +18,7 @@ export default function MobileBottomNav() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-1 py-1 text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 rounded-xl ${
+              `flex flex-col items-center justify-center gap-1 py-1 min-h-[44px] text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 rounded-xl ${
                 isActive
                   ? 'text-navy-900 font-semibold'
                   : 'text-slate-500 font-medium hover:text-navy-900'

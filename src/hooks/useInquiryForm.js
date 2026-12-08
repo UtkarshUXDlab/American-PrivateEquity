@@ -1,22 +1,51 @@
 import { useEffect, useRef, useState } from 'react';
-import { validateInquiryField, validateInquiryForm } from '../utils/validation.js';
+import {
+  validateInquiryDetails,
+  validateInquiryField,
+} from '../utils/validation.js';
+import { useAppState } from '../context/useAppState.js';
 
 const INITIAL_VALUES = {
-  name: '',
+  category: '',
+  fullName: '',
   email: '',
+  phone: '',
   message: '',
 };
 
 const SIMULATION_DELAY_MS = 850;
 
 /**
- * Local React state hook for the Inquiry form (FR-05 through FR-09).
- * Manages controlled values, field errors, and local simulated submission lifecycle.
+ * Multi-step Inquiry workflow hook (Section 5).
+ * Preserves state across steps, supports local draft persistence,
+ * and handles local demo submission lifecycle.
  */
 export function useInquiryForm() {
-  const [values, setValues] = useState(INITIAL_VALUES);
+  const {
+    inquiryDraft,
+    saveInquiryDraft,
+    clearInquiryDraft,
+    addDemoInquiry,
+    hapticTap,
+  } = useAppState();
+
+  const [step, setStep] = useState(() =>
+    inquiryDraft?.category ? 2 : 1
+  );
+  const [values, setValues] = useState(() =>
+    inquiryDraft
+      ? {
+          category: inquiryDraft.category ?? '',
+          fullName: inquiryDraft.fullName ?? '',
+          email: inquiryDraft.email ?? '',
+          phone: inquiryDraft.phone ?? '',
+          message: inquiryDraft.message ?? '',
+        }
+      : INITIAL_VALUES
+  );
   const [errors, setErrors] = useState({});
   const [submissionStatus, setSubmissionStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [draftSavedBanner, setDraftSavedBanner] = useState(false);
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -27,13 +56,21 @@ export function useInquiryForm() {
     };
   }, []);
 
+  const selectCategory = (category) => {
+    setValues((prev) => ({ ...prev, category }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.category;
+      return next;
+    });
+    setDraftSavedBanner(false);
+    hapticTap();
+  };
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-
-    if (submissionStatus === 'success' || submissionStatus === 'error') {
-      setSubmissionStatus('idle');
-    }
+    setDraftSavedBanner(false);
 
     if (errors[name]) {
       const fieldError = validateInquiryField(name, value);
@@ -51,6 +88,7 @@ export function useInquiryForm() {
 
   const handleBlur = (event) => {
     const { name, value } = event.target;
+    if (!['fullName', 'email', 'message'].includes(name)) return;
     const fieldError = validateInquiryField(name, value);
     setErrors((prev) => {
       const next = { ...prev };
@@ -63,45 +101,89 @@ export function useInquiryForm() {
     });
   };
 
-  const validateOnSubmit = () => {
-    const nextErrors = validateInquiryForm(values);
-    setErrors(nextErrors);
-    return nextErrors;
+  const goNext = () => {
+    if (step === 1) {
+      if (!values.category) {
+        setErrors({ category: 'Please select an inquiry category.' });
+        return { ok: false, errors: { category: 'Please select an inquiry category.' } };
+      }
+      setErrors({});
+      setStep(2);
+      hapticTap();
+      return { ok: true, errors: {} };
+    }
+
+    if (step === 2) {
+      const nextErrors = validateInquiryDetails(values);
+      setErrors(nextErrors);
+      if (Object.keys(nextErrors).length > 0) {
+        return { ok: false, errors: nextErrors };
+      }
+      setStep(3);
+      hapticTap();
+      return { ok: true, errors: {} };
+    }
+
+    return { ok: true, errors: {} };
   };
 
-  const startSimulatedSubmission = (outcome = 'success') => {
-    if (submissionStatus === 'submitting') {
+  const goBack = () => {
+    setErrors({});
+    setStep((prev) => Math.max(1, prev - 1));
+    hapticTap();
+  };
+
+  const saveDraft = () => {
+    saveInquiryDraft(values);
+    setDraftSavedBanner(true);
+  };
+
+  const submitDemo = (outcome = 'success') => {
+    if (submissionStatus === 'submitting') return;
+
+    const detailErrors = validateInquiryDetails(values);
+    if (!values.category || Object.keys(detailErrors).length > 0) {
+      setErrors(detailErrors);
+      setStep(!values.category ? 1 : 2);
       return;
     }
 
+    setStep(4);
     setSubmissionStatus('submitting');
 
     timerRef.current = setTimeout(() => {
       if (outcome === 'error') {
-        // Preserve entered fields on simulated failure so user can retry.
         setSubmissionStatus('error');
       } else {
-        // Reset fields on simulated success.
-        setValues(INITIAL_VALUES);
-        setErrors({});
+        addDemoInquiry(values);
+        clearInquiryDraft();
         setSubmissionStatus('success');
       }
       timerRef.current = null;
     }, SIMULATION_DELAY_MS);
   };
 
-  const resetStatus = () => {
+  const startNewInquiry = () => {
+    setValues(INITIAL_VALUES);
+    setErrors({});
     setSubmissionStatus('idle');
+    setDraftSavedBanner(false);
+    setStep(1);
   };
 
   return {
+    step,
     values,
     errors,
     submissionStatus,
+    draftSavedBanner,
+    selectCategory,
     handleChange,
     handleBlur,
-    validateOnSubmit,
-    startSimulatedSubmission,
-    resetStatus,
+    goNext,
+    goBack,
+    saveDraft,
+    submitDemo,
+    startNewInquiry,
   };
 }

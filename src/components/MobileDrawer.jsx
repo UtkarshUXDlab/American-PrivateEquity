@@ -5,7 +5,7 @@ import { PRIMARY_NAV_ITEMS, SECONDARY_NAV_ITEMS } from '../config/navigation.js'
 import { companyContent } from '../content/companyContent.js';
 
 /**
- * Accessible slide-over navigation drawer inside the mobile-app shell.
+ * Accessible slide-over navigation drawer inside the mobile app frame.
  * Closes on route selection, outside backdrop click, and Escape key.
  */
 export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
@@ -57,14 +57,12 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
       aria-label="Site navigation menu"
       className="absolute inset-0 z-50 flex justify-end"
     >
-      {/* Backdrop */}
       <div
         aria-hidden="true"
         onClick={handleCloseClick}
         className="absolute inset-0 bg-navy-950/50 backdrop-blur-[1px]"
       />
 
-      {/* Drawer Panel */}
       <div className="relative z-10 w-72 max-w-[82%] h-full bg-white shadow-2xl flex flex-col">
         <div className="bg-navy-900 text-white px-4 h-16 flex items-center justify-between">
           <span className="text-xs font-semibold tracking-wider uppercase">
@@ -75,7 +73,7 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
             type="button"
             onClick={handleCloseClick}
             aria-label="Close navigation menu"
-            className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-white hover:bg-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-lg text-white hover:bg-navy-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -93,7 +91,7 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
                 end={end}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-navy-900 text-white'
                       : 'text-slate-700 hover:bg-slate-100'
@@ -108,7 +106,7 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
 
           <div className="space-y-1 border-t border-slate-200 pt-4">
             <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              More
+              Actions &amp; Info
             </p>
             {SECONDARY_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
@@ -116,7 +114,7 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
                 to={to}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-navy-900 text-white'
                       : 'text-slate-700 hover:bg-slate-100'

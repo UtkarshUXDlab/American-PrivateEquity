@@ -9,11 +9,14 @@ export const companyContent = {
   brand: {
     name: 'American Private Equity Group',
     shortName: 'APEG',
-    logoUrl: null, // No official raster/SVG logo asset supplied yet; render typographic mark.
+    logoUrl: null,
     verificationNote: 'Approved company name from specification & official site.',
   },
 
   home: {
+    welcomeHeading: 'Welcome to APEG',
+    welcomeSubheading:
+      'A privately held investment group investing in selected asset classes for the long term.',
     hero: {
       headline: 'A Privately Held Investment Group',
       subheadline:
@@ -35,6 +38,8 @@ export const companyContent = {
         to: '/strategy',
       },
     ],
+    // No approved company announcements exist yet; kept empty intentionally.
+    announcements: [],
     verificationNote: 'Copy aligned with approved specification appendix & official site.',
   },
 
@@ -71,6 +76,49 @@ export const companyContent = {
     ],
     verificationNote: 'Strategy pillars verified against approved specification.',
   },
+
+  /**
+   * Approved bookmarkable topics derived strictly from verified About and Strategy copy.
+   */
+  discoverTopics: [
+    {
+      id: 'company-overview',
+      category: 'Company Information',
+      title: 'About American Private Equity Group',
+      summary:
+        'American Private Equity Group is a privately held investment group that invests in selected asset classes and holds those investments for the long term.',
+      route: '/about',
+    },
+    {
+      id: 'our-focus',
+      category: 'Company Information',
+      title: 'Our Focus',
+      summary:
+        'We take a long-term investment approach with an emphasis on building enduring value.',
+      route: '/about',
+    },
+    {
+      id: 'asset-classes',
+      category: 'Investment Approach',
+      title: 'Selected Asset Classes',
+      summary: 'A focused approach to investment opportunities.',
+      route: '/strategy',
+    },
+    {
+      id: 'long-term',
+      category: 'Investment Approach',
+      title: 'Long-Term Perspective',
+      summary: 'We hold our investments with a long-term outlook.',
+      route: '/strategy',
+    },
+    {
+      id: 'value-creation',
+      category: 'Investment Approach',
+      title: 'Value Creation',
+      summary: 'A disciplined approach aimed at lasting value.',
+      route: '/strategy',
+    },
+  ],
 
   contact: {
     heading: 'Contact Us',
