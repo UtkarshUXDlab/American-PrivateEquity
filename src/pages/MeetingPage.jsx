@@ -49,8 +49,19 @@ export default function MeetingPage() {
     hapticTap();
   };
 
+
+
   const handleChange = (event) => {
     const { name, value } = event.target;
+
+    if (name === "preferredDate") {
+      const year = value.split("-")[0];
+
+      if (year && year.length > 4) {
+        return;
+      }
+    }
+
     setValues((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => {
@@ -86,6 +97,9 @@ export default function MeetingPage() {
     setStep('form');
   };
 
+
+
+
   return (
     <div className="px-4 py-5 space-y-5">
       <section className="space-y-1.5">
@@ -114,11 +128,10 @@ export default function MeetingPage() {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => handleSelectPurpose(purpose)}
-                    className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left text-xs sm:text-sm font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 ${
-                      isSelected
-                        ? 'bg-navy-900 border-navy-900 text-white'
-                        : 'bg-white border-slate-200 text-navy-900 hover:border-gold-500/60'
-                    }`}
+                    className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left text-xs sm:text-sm font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 ${isSelected
+                      ? 'bg-navy-900 border-navy-900 text-white'
+                      : 'bg-white border-slate-200 text-navy-900 hover:border-gold-500/60'
+                      }`}
                   >
                     <span>{purpose}</span>
                     {isSelected && <Check className="h-4 w-4 text-[#E3C687]" aria-hidden="true" />}
@@ -148,14 +161,14 @@ export default function MeetingPage() {
                 name="preferredDate"
                 type="date"
                 min={TODAY_ISO}
+                max={"9999-12-31"}
                 value={values.preferredDate}
                 onChange={handleChange}
-                aria-invalid={errors.preferredDate ? 'true' : 'false'}
-                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus-visible:ring-2 ${
-                  errors.preferredDate
-                    ? 'border-2 border-red-600 focus-visible:ring-red-600'
-                    : 'border-slate-200 focus-visible:ring-gold-500'
-                }`}
+                aria-invalid={errors.preferredDate ? "true" : "false"}
+                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus-visible:ring-2 ${errors.preferredDate
+                  ? "border-2 border-red-600 focus-visible:ring-red-600"
+                  : "border-slate-200 focus-visible:ring-gold-500"
+                  }`}
               />
               {errors.preferredDate && (
                 <p className="text-[11px] font-medium text-red-700" role="alert">
@@ -178,11 +191,10 @@ export default function MeetingPage() {
                 value={values.preferredTime}
                 onChange={handleChange}
                 aria-invalid={errors.preferredTime ? 'true' : 'false'}
-                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus-visible:ring-2 ${
-                  errors.preferredTime
-                    ? 'border-2 border-red-600 focus-visible:ring-red-600'
-                    : 'border-slate-200 focus-visible:ring-gold-500'
-                }`}
+                className={`w-full rounded-xl border bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus-visible:ring-2 ${errors.preferredTime
+                  ? 'border-2 border-red-600 focus-visible:ring-red-600'
+                  : 'border-slate-200 focus-visible:ring-gold-500'
+                  }`}
               />
               {errors.preferredTime && (
                 <p className="text-[11px] font-medium text-red-700" role="alert">

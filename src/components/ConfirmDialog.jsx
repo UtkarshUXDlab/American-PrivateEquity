@@ -18,7 +18,6 @@ export default function ConfirmDialog({
   useEffect(() => {
     if (!isOpen) return;
     cancelRef.current?.focus();
-
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onCancel();

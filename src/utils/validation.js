@@ -1,4 +1,5 @@
 const EMAIL_FORMAT_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DATE_YYYY_MM_DD_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Checks whether a trimmed email string matches a practical client-side format.
@@ -52,16 +53,27 @@ export function validateInquiryDetails(values) {
 /**
  * Validates meeting request form fields.
  */
-export function validateMeetingFields(values) {
+export function validateMeetingFields(values, minDate, maxDate = '9999-12-31') {
   const errors = {};
+
   if (!values.purpose || values.purpose.trim().length === 0) {
     errors.purpose = 'Please select a meeting purpose.';
   }
-  if (!values.preferredDate || values.preferredDate.trim().length === 0) {
+
+  const rawDate = (values.preferredDate ?? '').trim();
+  if (rawDate.length === 0) {
     errors.preferredDate = 'Preferred date is required.';
+  } else if (!DATE_YYYY_MM_DD_REGEX.test(rawDate)) {
+    errors.preferredDate = 'Please enter a valid date with a 4-digit year.';
+  } else if (minDate && rawDate < minDate) {
+    errors.preferredDate = 'Preferred date cannot be in the past.';
+  } else if (maxDate && rawDate > maxDate) {
+    errors.preferredDate = 'Please choose a nearer preferred date.';
   }
+
   if (!values.preferredTime || values.preferredTime.trim().length === 0) {
     errors.preferredTime = 'Preferred time is required.';
   }
+
   return errors;
 }
