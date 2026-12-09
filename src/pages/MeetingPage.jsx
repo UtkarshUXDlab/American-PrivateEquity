@@ -34,10 +34,10 @@ const TODAY_ISO = new Date().toISOString().split('T')[0];
  */
 export default function MeetingPage() {
   const { addDemoMeeting, hapticTap } = useAppState();
-  const [step, setStep] = useState('form'); // 'form' | 'review' | 'result'
+  const [step, setStep] = useState('form');
   const [values, setValues] = useState(INITIAL_MEETING);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success'
+  const [status, setStatus] = useState('idle');
 
   const handleSelectPurpose = (purpose) => {
     setValues((prev) => ({ ...prev, purpose }));
@@ -48,8 +48,6 @@ export default function MeetingPage() {
     });
     hapticTap();
   };
-
-
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -96,9 +94,6 @@ export default function MeetingPage() {
     setStatus('idle');
     setStep('form');
   };
-
-
-
 
   return (
     <div className="px-4 py-5 space-y-5">
