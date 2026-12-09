@@ -6,7 +6,6 @@ import {
   FileText,
   Phone,
   Shield,
-  Smartphone,
   Trash2,
 } from 'lucide-react';
 import { useAppState } from '../context/useAppState.js';
@@ -14,19 +13,18 @@ import { companyContent } from '../content/companyContent.js';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 
 /**
- * Profile & App Settings screen (route: /profile).
+ * App Settings screen (route: /profile).
  * Contains basic app preferences, Saved Content shortcut, Contact,
  * Privacy Policy, and Terms & Conditions (no onboarding/user-purpose settings).
  */
 export default function ProfilePage() {
-  const { savedItems, preferences, updatePreferences, clearAllLocalData } =
-    useAppState();
+  const { savedItems, clearAllLocalData } = useAppState();
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   return (
     <div className="px-4 py-5 space-y-5">
       <section className="space-y-1">
-        <h1 className="font-serif text-2xl font-bold text-navy-900">Profile</h1>
+        <h1 className="font-serif text-2xl font-bold text-navy-900">Settings</h1>
         <p className="text-xs sm:text-sm text-slate-600">
           {companyContent.brand.name} &middot; Mobile Engagement App
         </p>
@@ -76,63 +74,14 @@ export default function ProfilePage() {
         </Link>
       </section>
 
-      {/* Basic App Preferences */}
-      <section aria-label="App preferences" className="space-y-2">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 px-0.5">
-          Preferences
-        </h2>
-        <div className="rounded-2xl bg-white border border-slate-200/80 divide-y divide-slate-100 shadow-xs">
-          <div className="flex items-center justify-between px-4 py-3.5 gap-3">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-navy-900">
-                <Smartphone className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-navy-900">
-                  Haptic Feedback
-                </p>
-                <p className="text-[11px] text-slate-500">
-                  Subtle touch feedback when supported by device
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={preferences.hapticsEnabled}
-              aria-label="Toggle haptic feedback"
-              onClick={() =>
-                updatePreferences({ hapticsEnabled: !preferences.hapticsEnabled })
-              }
-              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 ${
-                preferences.hapticsEnabled ? 'bg-navy-900' : 'bg-slate-300'
-              }`}
-            >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                  preferences.hapticsEnabled ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setShowClearConfirm(true)}
-            className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-red-50/50 transition-colors cursor-pointer"
-          >
+      {/* Basic app data controls */}
+      <section aria-label="App data controls" className="space-y-2">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 px-0.5">App data</h2>
+        <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+          <button type="button" onClick={() => setShowClearConfirm(true)} className="w-full flex items-center justify-between px-4 py-3.5 text-left hover:bg-red-50/50 transition-colors cursor-pointer">
             <span className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-700">
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-red-700">
-                  Clear Local App Data
-                </span>
-                <span className="block text-[11px] text-slate-500">
-                  Remove drafts, demo requests &amp; bookmarks
-                </span>
-              </span>
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-700"><Trash2 className="h-4 w-4" aria-hidden="true" /></span>
+              <span><span className="block text-sm font-semibold text-red-700">Clear Local App Data</span><span className="block text-[11px] text-slate-500">Remove drafts, demo requests &amp; bookmarks</span></span>
             </span>
           </button>
         </div>

@@ -14,7 +14,7 @@ import { formatTimestamp } from '../utils/formatDate.js';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 
 /**
- * My Activity screen (route: /activity).
+ * My Requests screen (route: /activity).
  * Displays saved inquiry drafts, demo inquiry submissions, demo meeting requests,
  * and recent topic views with clear local-only status labels.
  */
@@ -48,7 +48,7 @@ export default function ActivityPage() {
       <section className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-serif text-2xl font-bold text-navy-900">
-            My Activity
+            My Requests
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Local drafts, demo requests, and recent activity stored on this device.

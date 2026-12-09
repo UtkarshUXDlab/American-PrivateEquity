@@ -85,7 +85,7 @@ export default function HomePage() {
               <Compass className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-navy-900">Explore APEG</p>
+              <p className="text-sm font-bold text-navy-900">Explore</p>
               <p className="text-[11px] text-slate-600 mt-0.5">
                 Company &amp; approach
               </p>
@@ -137,7 +137,7 @@ export default function HomePage() {
               )}
             </div>
             <div>
-              <p className="text-sm font-bold text-navy-900">Saved Content</p>
+              <p className="text-sm font-bold text-navy-900">Saved</p>
               <p className="text-[11px] text-slate-600 mt-0.5">
                 Bookmarked topics
               </p>
@@ -237,7 +237,7 @@ export default function HomePage() {
             </span>
             <span>
               <span className="block text-xs font-bold text-navy-900">
-                My Activity
+                My Requests
               </span>
               <span className="block text-[11px] text-slate-500">
                 Drafts &amp; demo requests

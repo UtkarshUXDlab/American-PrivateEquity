@@ -54,7 +54,7 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
       id="mobile-navigation-drawer"
       role="dialog"
       aria-modal="true"
-      aria-label="Site navigation menu"
+      aria-label="App navigation menu"
       className="absolute inset-0 z-50 flex justify-end"
     >
       <div
