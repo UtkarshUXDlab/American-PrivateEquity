@@ -91,10 +91,9 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
                 end={end}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-navy-900 text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
+                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${isActive
+                    ? 'bg-navy-900 text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
                   }`
                 }
               >
@@ -114,10 +113,9 @@ export default function MobileDrawer({ isOpen, onClose, returnFocusRef }) {
                 to={to}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-navy-900 text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
+                  `flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-sm font-medium transition-colors ${isActive
+                    ? 'bg-navy-900 text-white'
+                    : 'text-slate-700 hover:bg-slate-100'
                   }`
                 }
               >
